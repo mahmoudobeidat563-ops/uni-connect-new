@@ -40,9 +40,9 @@ jobs:
           docker image inspect uniconnect:ci --format '{{.Id}}' > image-id.txt
       - name: Smoke test the built image
         run: |
-          docker run --name uc-check -d -p 127.0.0.1:8080:8080 uniconnect:ci
-          curl --fail --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8080/api/health > health.json
-          docker stop uc-check
+          trap 'docker logs uc-check > container.log 2>&1 || true; docker rm -f uc-check >/dev/null 2>&1 || true' EXIT
+          docker run --name uc-check -d -e DEMO_PASSWORD="$(openssl rand -hex 16)" -p 127.0.0.1:8080:8080 uniconnect:ci
+          curl --fail --silent --show-error --retry 20 --retry-all-errors --retry-delay 1 --connect-timeout 2 --max-time 5 http://127.0.0.1:8080/api/health > health.json
       - name: Scan for critical fixable image vulnerabilities
         uses: aquasecurity/trivy-action@0.35.0
         with:
@@ -61,6 +61,7 @@ jobs:
             tests.tap
             image-id.txt
             health.json
+            container.log
             *-scan.txt
       - name: Publish only verified default branch pushes
         if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)

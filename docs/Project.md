@@ -1,30 +1,32 @@
-# GitHub Projects setup
+# Project management
 
-Create a GitHub Project called UniConnect Delivery. Link the repository. Add columns Backlog, Ready, In progress, Review, Verified. Add fields Requirement, Stage, Priority, Assignee, Evidence URL, Planned week and Risk. Group a second view by assignee. Require a link to a passing check or reviewed artifact before Verified.
+[UniConnect — GP1 MVP board](https://github.com/users/mahmoudobeidat563-ops/projects/1)
 
-Use the repo Issues tab to create milestones **GP1 · feasibility** and **GP2 · evaluated MVP**. Week targets are proposals. Actual dates, owners, supervisor approval and activity are unrecorded. Convert these into issues with a real assignee after team agreement.
+The board is linked to the GitHub repository. It uses three columns:
 
-| Suggested issue | Stage / week | Suggested responsibility | Acceptance |
+- Todo: tasks still to do.
+- In Progress: tasks being worked on or waiting for verification.
+- Done: completed tasks.
+
+The completed MVP tasks are recorded on the board. GitHub Actions and Docker Hub verification are still in progress. Assign the remaining cards to actual team members when the team agrees on responsibilities.
+
+## Working on a task
+
+1. Move the card to In Progress.
+2. Make a small change on a branch, commit it and open a pull request if applicable.
+3. Run the relevant tests.
+4. Add the result or evidence link to the card and move it to Done after review.
+
+Use your own GitHub account and record actual work; do not invent contribution or meeting records.
+
+## Team contributions
+
+| Member | Task | Work done | Commit / PR | Review |
+|---|---|---|---|---|
+| | | | | |
+
+## Meetings
+
+| Date | Attendees | Decision | Next task |
 |---|---|---|---|
-| Confirm department routing and terminology, FR-02–03 | GP1 W4 | Analyst | Record supervisor decisions |
-| Review role boundaries, FR-07,13 | GP1 W7 | API reviewer | Demonstrate T04 and log results |
-| Rehearse clarification, FR-09 | GP1 W9 | UI reviewer | Reproduce B01 and check P03 |
-| Verify Docker persistence and CI image | GP1 W11 | Delivery owner | Save run, digest and restart evidence |
-| Freeze draft and prepare defence | GP1 W12 | Report editor | Verify figures, URLs, signatures and individual checks |
-| Institutional identity and assignments, FR-14–15 | GP2 W4 | Identity owner | Pass P01 and P02 with authorized test identities |
-| Workload and accessibility study, NFR-08 | GP2 W9 | Evaluation owner | Run P04 and document consented usability results |
-| Release and demonstrate MVP | GP2 W12 | Release owner | Trace all acceptance results to tagged code |
-
-Keep main releasable. Branch from it as feature/FR-09-reply or fix/NFR-06-version. Link the issue, make small descriptive commits, open a pull request, record tests and obtain a peer review. Merge after checks. Each contributor uses their own identity. A bulk import and AI-authored commits do not prove individual contributions.
-
-## Contribution record
-
-| Member and ID | Assigned issue | Work performed | Commit / PR | Reviewer and verification |
-|---|---|---|---|---|
-| | | | | |
-
-## Supervisor meeting log
-
-| Date | Attendees | Discussion and decision | Next action | Owner and due date |
-|---|---|---|---|---|
-| | | | | |
+| | | | |

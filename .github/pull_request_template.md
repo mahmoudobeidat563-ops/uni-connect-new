@@ -1,9 +1,10 @@
-## Linked issue and requirement
+## What changed?
 
-## Change and reason
+## Related issue
 
-## How to verify and observed results
+## How was it tested?
 
-- [ ] Checked permissions and invalid inputs
-- [ ] Updated traceability and documentation
-- [ ] Removed private data and disclosed AI assistance
+- [ ] Checked the affected feature
+- [ ] Updated relevant docs
+- [ ] No private data or passwords
+- [ ] Disclosed AI assistance where required

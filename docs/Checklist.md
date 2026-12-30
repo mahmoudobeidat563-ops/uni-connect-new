@@ -1,34 +1,31 @@
-# JUST GP1/MVP requirements checklist
+# GP1 checklist
 
-Source: Application Track Requirements and Preparation Guide and the 2026–2027 GP1 report template provided for this project.
+Based on the JUST Application Track Requirements and Preparation Guide and GP1 report template (2026/2027).
 
-| Requirement | Delivered / status | Supporting file or next step |
-|---|---|---|
-| Problem definition and measurable objectives | Documented | Requirements.md |
-| Functional early MVP / application workflow | Implemented | Student submission, review, reply, decision, tracking, history |
-| REST API using GET/POST/PUT/DELETE and JSON | Implemented | public/openapi.json, Verification.md, Postman collection |
-| Identity / cloud | Optional, not integrated | Demo login is local only. |
-| Model experiment tracking | Not applicable | No trained ML model. |
-| Docker containerization | Dockerfile/Compose included | Build/run locally when Docker Engine is accessible; keep real output. |
-| Development vs final-demo environment | Configured | README, docker-compose.yml, separate storage and ports |
-| CI/CD | Workflow included | .github/workflows/main.yml; upload and verify actual GitHub Actions run |
-| Version control | Repo-ready source | Create/use approved team GitHub repository; retain real commit IDs and issues |
-| Technology stack research | Draft documented | Technology.md; review and cite in academic report |
-| Testing | Native test suite and acceptance scripts | docs/evidence/local.tap, test/workflow.test.js, Test.cmd |
-| Project management | Task and issue plan | Project.md; create real GitHub Project and assign real members |
-| Architecture, stack, use-case, data/class and sequence figures | Existing editable diagrams preserved | docs/diagrams; review them against the submitted revision |
-| GP1 report, video, poster and fixed release | Not created in this handoff | User selected application and operation/testing guide only. Team must submit authentic material. |
+| Item | Status / location |
+|---|---|
+| Problem, scope and requirements | [Requirements.md](Requirements.md) |
+| Working MVP | Student, department head and admin flows implemented |
+| REST API | OpenAPI file and [verification guide](Verification.md) |
+| Technology comparison | [Technology.md](Technology.md) |
+| GitHub repository | Source uploaded |
+| GitHub Projects | [Board created](https://github.com/users/mahmoudobeidat563-ops/projects/1); team assignment pending |
+| Docker and separate demo/dev modes | Configuration and startup scripts included |
+| CI/CD | Workflow configured; passing run and publication still need verification |
+| Local testing | 12 tests passed; see [local results](evidence/local.tap) |
+| Manual browser and Docker runtime test | Repeat on the final revision |
+| Architecture / data / use-case diagrams | [diagrams/](diagrams/) |
+| GP1 report, demo video, poster and release | To be completed by the team |
 
-## Do before grading
+## Before submission
 
-1. Confirm scope and terms with the supervisor. Review the original formal report template, including FR/NFR IDs, architecture and technology stack figures, use case, schema, class and sequence diagrams.
-2. Create the GitHub repository/board using team-approved accounts and evidence of real individual contributions. Keep secrets, real student data and signed documents private.
-3. Run GitHub Actions with Docker Hub secrets if publication is needed; record run URL, fixed commit or release link and image digest. Build, pull and run the release container.
-4. Record a genuine 5–10 minute demonstration and prepare the poster. Include your real names, student IDs, supervisor, Project ID, contribution records, meeting minutes and AI-use disclosure in the report.
-5. Write conclusions against actual test evidence, explicit known limitations and plans for GP2. Do not use example names, fabricated meetings, or placeholder links as final submission evidence.
+- Review the report template and requirement IDs with the supervisor.
+- Run the final Docker container and verify the whole student-to-department workflow.
+- Record the actual GitHub Actions result, commit or release link, and Docker image digest.
+- Assign team tasks and record genuine contributions and meetings.
+- Prepare the report, the 5-10 minute demo video and poster with real project details. Disclose AI assistance according to the course requirements.
+- Keep student IDs, signed documents and private credentials out of public files.
 
-## Known scope limitations
+## MVP limits
 
-- Local demo uses shared temporary credentials, fictional data and one process. Not connected to the actual JUST registration system.
-- Admin can monitor but cannot change assignments; institutional identity is deferred.
-- No claims of cloud deployment, real-world load performance, formal security assurance or completed reviewer evaluation.
+This is a local demo with fictional accounts and shared temporary demo credentials. It is not connected to the university system. The admin is read-only. Real institutional sign-in, production security review and load testing are future work.

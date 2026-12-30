@@ -50,3 +50,29 @@ Follow START-HERE-AR.md with accounts 1001, 2001, 1002 and 9001.
 - Restart server and verify the same request persists.
 
 Do not mark browser-only, Docker engine, registry or GitHub Actions checks as passed without running them on the delivered revision.
+
+## Docker and CI checks
+
+Start Docker Desktop in Linux container mode. Stop the native server first.
+
+```powershell
+docker compose up --build -d demo
+docker compose ps
+docker compose logs demo
+Invoke-RestMethod http://127.0.0.1:8080/api/health
+```
+
+Use the demo accounts from README.md to create and review a request. Restart with `docker compose restart demo`; read the new password from the logs and confirm the same request is still there. Stop with `docker compose down` (keep the data volumes).
+
+For development, use `docker compose --profile dev up --build -d dev` (port 4000). Stop it with `docker compose --profile dev down`. Native and Docker databases are separate.
+
+In [GitHub Actions](https://github.com/mahmoudobeidat563-ops/uni-connect-new/actions), check build, tests, scans, Docker build, health check and publication. The manual workflow verifies without publishing. A verified push to main can publish the image when the Docker Hub secrets are configured. Save the run link and artifact.
+
+After publication succeeds, pull the image using the full commit tag instead of relying only on latest:
+
+```powershell
+docker pull mahmoudob04/uniconnect:FULL-COMMIT-SHA
+docker run --rm -p 127.0.0.1:8080:8080 -v uc-verified:/data mahmoudob04/uniconnect:FULL-COMMIT-SHA
+```
+
+Replace FULL-COMMIT-SHA with the verified commit. Repeat the demo and record the image digest for submission. Do not treat a pending workflow as a successful release.

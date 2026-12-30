@@ -1,14 +1,12 @@
 ---
-name: Requirement task
-about: Trace a feature, defect or verification activity
-title: "[FR-xx] "
+name: Project task
+about: Add a feature, fix or test task
+title: ""
 ---
-## User need or reproducible defect
+## Task
 
-## Requirement, milestone, priority and owner
+## Requirement / expected result
 
-## Acceptance criteria
+## Done when
 
-## Tests and evidence links
-
-## Risks and review notes
+## Test or evidence

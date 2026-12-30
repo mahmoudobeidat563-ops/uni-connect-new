@@ -1,0 +1,376 @@
+{
+  "info": {
+    "name": "UniConnect MVP — End-to-end Demo",
+    "description": "Run in order against the local demo. Enter the temporary startup password in demoPassword privately. Fictional data only.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8080"
+    },
+    {
+      "key": "demoPassword",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "caseId",
+      "value": ""
+    },
+    {
+      "key": "caseVersion",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Health",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Healthy',()=>pm.expect(pm.response.json().ok).to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Student login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/session",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"1001\",\n  \"password\": \"{{demoPassword}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test('Demo identity returned',()=>pm.expect(pm.response.json().id).to.eql('1001'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Create course request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/requests",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"department\": 1,\n  \"category\": 2,\n  \"course\": \"CS 365\",\n  \"description\": \"My fictional lecture overlaps a laboratory section.\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const caseRecord = pm.response.json();",
+              "pm.collectionVariables.set('caseId', caseRecord.id);",
+              "pm.collectionVariables.set('caseVersion', caseRecord.version);",
+              "pm.test('Pending',()=>pm.expect(caseRecord.status).to.eql('Pending'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Head login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/session",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"2001\",\n  \"password\": \"{{demoPassword}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test('Demo identity returned',()=>pm.expect(pm.response.json().id).to.eql('2001'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Ask for information",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/requests/{{caseId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"version\": {{caseVersion}},\n  \"action\": \"Ask for info\",\n  \"note\": \"Which lab section?\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const caseRecord = pm.response.json();",
+              "pm.collectionVariables.set('caseId', caseRecord.id);",
+              "pm.collectionVariables.set('caseVersion', caseRecord.version);",
+              "pm.test('Needs info',()=>pm.expect(caseRecord.status).to.eql('Needs info'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Student login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/session",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"1001\",\n  \"password\": \"{{demoPassword}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test('Demo identity returned',()=>pm.expect(pm.response.json().id).to.eql('1001'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Student replies",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/requests/{{caseId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"version\": {{caseVersion}},\n  \"action\": \"Reply\",\n  \"note\": \"Fictional lab section 3.\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const caseRecord = pm.response.json();",
+              "pm.collectionVariables.set('caseId', caseRecord.id);",
+              "pm.collectionVariables.set('caseVersion', caseRecord.version);",
+              "pm.test('Pending',()=>pm.expect(caseRecord.status).to.eql('Pending'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Head login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/session",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"2001\",\n  \"password\": \"{{demoPassword}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test('Demo identity returned',()=>pm.expect(pm.response.json().id).to.eql('2001'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Approve request",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/requests/{{caseId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"version\": {{caseVersion}},\n  \"action\": \"Approve\",\n  \"note\": \"Demo approval only.\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const caseRecord = pm.response.json();",
+              "pm.collectionVariables.set('caseId', caseRecord.id);",
+              "pm.collectionVariables.set('caseVersion', caseRecord.version);",
+              "pm.test('Approved',()=>pm.expect(caseRecord.status).to.eql('Approved'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Student login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/session",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"1001\",\n  \"password\": \"{{demoPassword}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test('Demo identity returned',()=>pm.expect(pm.response.json().id).to.eql('1001'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 View final case",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/requests/{{caseId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body=pm.response.json();",
+              "pm.test('Approved with four history entries',()=>{pm.expect(body.status).to.eql('Approved');pm.expect(body.events.length).to.eql(4);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 Logout",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/session"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

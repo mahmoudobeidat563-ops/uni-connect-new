@@ -1,0 +1,83 @@
+TAP version 13
+# Subtest: T01 validation and transition rules
+ok 1 - T01 validation and transition rules
+  ---
+  duration_ms: 1.5214
+  type: 'test'
+  ...
+# Subtest: T02 login, logout, expiry and failed credentials
+ok 2 - T02 login, logout, expiry and failed credentials
+  ---
+  duration_ms: 118.5752
+  type: 'test'
+  ...
+# Subtest: T03 route, ask, reply, approve, mark alert and inspect history
+ok 3 - T03 route, ask, reply, approve, mark alert and inspect history
+  ---
+  duration_ms: 54.563
+  type: 'test'
+  ...
+# Subtest: T04 student, head and administrator visibility including attachment
+ok 4 - T04 student, head and administrator visibility including attachment
+  ---
+  duration_ms: 41.2721
+  type: 'test'
+  ...
+# Subtest: T05 invalid input, file mismatch, malformed JSON, origin and method
+ok 5 - T05 invalid input, file mismatch, malformed JSON, origin and method
+  ---
+  duration_ms: 42.6097
+  type: 'test'
+  ...
+# Subtest: T06 stale write, reasoned rejection, reopening and comment
+ok 6 - T06 stale write, reasoned rejection, reopening and comment
+  ---
+  duration_ms: 45.4323
+  type: 'test'
+  ...
+# Subtest: T07 atomic rollback and protected history
+ok 7 - T07 atomic rollback and protected history
+  ---
+  duration_ms: 13.5042
+  type: 'test'
+  ...
+# Subtest: T08 persistent SQLite across close and reopen
+ok 8 - T08 persistent SQLite across close and reopen
+  ---
+  duration_ms: 205.169
+  type: 'test'
+  ...
+# 30 reads, maximum ms: 3.30
+# Subtest: T09 health and 30 sequential local reads below 2 seconds each
+ok 9 - T09 health and 30 sequential local reads below 2 seconds each
+  ---
+  duration_ms: 90.1449
+  type: 'test'
+  ...
+# Subtest: T10 API schema and sample account catalog
+ok 10 - T10 API schema and sample account catalog
+  ---
+  duration_ms: 20.5398
+  type: 'test'
+  ...
+# Subtest: T11 read notification dismissal is scoped and preserves case history
+ok 11 - T11 read notification dismissal is scoped and preserves case history
+  ---
+  duration_ms: 44.1293
+  type: 'test'
+  ...
+# Subtest: T12 web page and frontend assets are served successfully
+ok 12 - T12 web page and frontend assets are served successfully
+  ---
+  duration_ms: 27.108
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1017.8815

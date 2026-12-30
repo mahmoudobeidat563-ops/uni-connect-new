@@ -1,0 +1,21 @@
+services:
+  demo:
+    build: .
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      APP_MODE: demo
+    volumes: ["demo-data:/data"]
+  dev:
+    profiles: ["dev"]
+    build: .
+    ports: ["127.0.0.1:4000:8080"]
+    environment:
+      APP_MODE: dev
+    volumes:
+      - dev-data:/data
+      - ./server:/app/server:ro
+      - ./public:/app/public:ro
+    command: ["node","--watch","server/main.js"]
+volumes:
+  demo-data:
+  dev-data:

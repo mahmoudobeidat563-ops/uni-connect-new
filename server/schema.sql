@@ -1,0 +1,35 @@
+PRAGMA foreign_keys=ON;
+PRAGMA busy_timeout=3000;
+CREATE TABLE IF NOT EXISTS departments(id INTEGER PRIMARY KEY, name TEXT UNIQUE NOT NULL) STRICT;
+CREATE TABLE IF NOT EXISTS users(
+ id TEXT PRIMARY KEY, name TEXT NOT NULL,
+ role TEXT NOT NULL CHECK(role IN ('Student','Head','Admin')),
+ department INTEGER UNIQUE REFERENCES departments,
+ CHECK ((role='Head')=(department IS NOT NULL))
+) STRICT;
+CREATE TABLE IF NOT EXISTS categories(id INTEGER PRIMARY KEY, name TEXT UNIQUE NOT NULL, hint TEXT NOT NULL) STRICT;
+CREATE TABLE IF NOT EXISTS requests(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, owner TEXT NOT NULL REFERENCES users,
+ department INTEGER NOT NULL REFERENCES departments, category INTEGER NOT NULL REFERENCES categories,
+ course TEXT NOT NULL, description TEXT NOT NULL CHECK(length(description) BETWEEN 20 AND 2000),
+ status TEXT NOT NULL CHECK(status IN ('Pending','Needs info','Approved','Rejected')),
+ updated TEXT NOT NULL, version INTEGER NOT NULL DEFAULT 1
+) STRICT;
+CREATE TABLE IF NOT EXISTS events(
+ id INTEGER PRIMARY KEY, request INTEGER NOT NULL REFERENCES requests,
+ actor TEXT NOT NULL REFERENCES users, action TEXT NOT NULL, note TEXT NOT NULL,
+ previous TEXT, status TEXT NOT NULL, created TEXT NOT NULL
+) STRICT;
+CREATE TABLE IF NOT EXISTS alerts(
+ id INTEGER PRIMARY KEY, recipient TEXT NOT NULL REFERENCES users, event INTEGER NOT NULL REFERENCES events,
+ seen INTEGER NOT NULL DEFAULT 0 CHECK(seen IN (0,1))
+) STRICT;
+CREATE TABLE IF NOT EXISTS attachments(
+ request INTEGER PRIMARY KEY REFERENCES requests, filename TEXT NOT NULL, content BLOB NOT NULL
+) STRICT;
+CREATE INDEX IF NOT EXISTS by_owner ON requests(owner,updated);
+CREATE INDEX IF NOT EXISTS by_department ON requests(department,updated);
+CREATE INDEX IF NOT EXISTS by_request ON events(request,id);
+CREATE INDEX IF NOT EXISTS by_recipient ON alerts(recipient,id);
+CREATE TRIGGER IF NOT EXISTS immutable_event BEFORE UPDATE ON events BEGIN SELECT RAISE(ABORT,'immutable'); END;
+CREATE TRIGGER IF NOT EXISTS keep_event BEFORE DELETE ON events BEGIN SELECT RAISE(ABORT,'immutable'); END;

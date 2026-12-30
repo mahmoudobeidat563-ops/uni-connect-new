@@ -1,0 +1,77 @@
+name: Verify and publish UniConnect
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26.15.1'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --offline --no-audit
+      - run: npm run build
+      - name: Test and preserve TAP output
+        shell: bash
+        run: |
+          set -o pipefail
+          node --test --test-reporter=tap test/*.test.js | tee tests.tap
+      - run: npm run scan
+      - name: Scan source for secrets
+        uses: aquasecurity/trivy-action@0.35.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: secret
+          exit-code: '1'
+          output: source-scan.txt
+      - name: Validate configuration and build container
+        run: |
+          docker compose --profile dev config --quiet
+          docker build -t uniconnect:ci .
+          docker image inspect uniconnect:ci --format '{{.Id}}' > image-id.txt
+      - name: Smoke test the built image
+        run: |
+          docker run --name uc-check -d -p 127.0.0.1:8080:8080 uniconnect:ci
+          curl --fail --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8080/api/health > health.json
+          docker stop uc-check
+      - name: Scan for critical fixable image vulnerabilities
+        uses: aquasecurity/trivy-action@0.35.0
+        with:
+          image-ref: uniconnect:ci
+          scanners: vuln
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+          output: image-scan.txt
+      - name: Save verification results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: verification-${{ github.sha }}
+          path: |
+            tests.tap
+            image-id.txt
+            health.json
+            *-scan.txt
+      - name: Publish only verified default branch pushes
+        if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        env:
+          USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          if [ -z "$USERNAME" ] || [ -z "$TOKEN" ]; then
+            echo "Skipping publication. Docker Hub secrets missing." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "$TOKEN" | docker login --username "$USERNAME" --password-stdin
+          trap 'docker logout' EXIT
+          for tag in "$GITHUB_SHA" latest; do
+            docker tag uniconnect:ci "$USERNAME/uniconnect:$tag"
+            docker push "$USERNAME/uniconnect:$tag"
+          done

@@ -67,9 +67,11 @@ npm.cmd run scan
 docker compose --profile dev config --quiet
 ```
 
-The local test suite has 12 tests. See [test results](docs/evidence/local.tap) and [verification guide](docs/Verification.md). The Docker runtime and remote CI checks need to be verified on the delivered revision.
+The local test suite has 12 tests. See [test results](docs/evidence/local.tap) and the [verification guide](docs/Verification.md).
 
-GitHub Actions builds, tests and scans the app before attempting Docker Hub publication on main. The repository secrets are `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`. Never put their values in the code.
+[GitHub Actions run #8](https://github.com/mahmoudobeidat563-ops/uni-connect-new/actions/runs/52861782189) passed all 12 tests, built and checked the Docker image, and published it to Docker Hub. The [tested commit](https://github.com/mahmoudobeidat563-ops/uni-connect-new/commit/5fa8da52236f83c4a1f15594358ffdad98203f07) has the same image as `mahmoudob04/uniconnect:latest` at the time of that run. Use the commit tag to reproduce the tested version.
+
+The team still needs to rehearse the full browser demo and Postman collection locally. Keep the Docker Hub secrets in GitHub Actions, not in the source files.
 
 ## Project folders
 

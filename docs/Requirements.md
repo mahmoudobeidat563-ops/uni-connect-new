@@ -31,14 +31,14 @@ FR means functional. NFR means non-functional. Method names refer to server/stor
 | FR-13 | Inspect all departments | Medium | GP1 | Implemented | Administrator sees all cases and workload totals but cannot submit or decide. | dashboard, home | T04 |
 | FR-14 | Manage assignments | Medium | GP2 | Planned | Authorized admin can replace a reviewer and audit the old and new assignments. | Planned | P01 |
 | FR-15 | Connect institutional identity | High | GP2 | Planned | Map a test identity to a verified role and deny revoked accounts. | Planned | P02 |
-| FR-16 | Dismiss read notifications | Low | MVP revision | Implemented | Only the recipient may dismiss a read notification. Unread and foreign notifications are refused; case history remains intact. | dismiss | T11 |
+| FR-16 | Dismiss read notifications | Low | GP1 | Implemented | Only the recipient may dismiss a read notification. Unread and foreign notifications are refused; case history remains intact. | dismiss | T11 |
 | NFR-01 | Restrict the session | High | GP1 | Implemented | Expire the cookie session at eight hours. Recheck scope on every download. | application | T02 T04 |
 | NFR-02 | Ensure atomic history | High | GP1 | Implemented | A failed alert rolls back the event and case. Block history edits and deletions. | atomic, triggers | T07 |
 | NFR-03 | Preserve data | High | GP1 | Implemented | Reopen the file and recover the same case and events with no invalid foreign keys. | Store | T08 |
 | NFR-04 | Measure response time | Medium | GP1 | Implemented | Each of 30 sequential local dashboard reads with the seed data completes within 2 seconds. | dashboard | T09 |
-| NFR-05 | Support two widths | Medium | GP1 | Implemented | Complete the core workflow at 390 and 1440 CSS pixels without horizontal scrolling on checked views. | style.css | B01 |
+| NFR-05 | Support two widths | Medium | GP1 | Partly verified | Complete the core workflow at 390 and 1440 CSS pixels without horizontal scrolling on checked views. | style.css | B01 |
 | NFR-06 | Reject stale writes | High | GP1 | Implemented | A second reviewer using the old version receives 409 without changing the decision. | update | T06 |
-| NFR-07 | Refresh active views | Medium | GP1 | Implemented | Schedule refresh every 15 seconds when visible, outside entry and pending edits. | app.js | P03 |
+| NFR-07 | Refresh active views | Medium | GP1 | Partly verified | Schedule refresh every 15 seconds when visible, outside entry and pending edits. | app.js | P03 |
 | NFR-08 | Validate concurrent use | Medium | GP2 | Planned | At 25 simulated users, p95 below two seconds and no lost updates on a staging dataset. | Planned | P04 |
 
 ## Representative local results

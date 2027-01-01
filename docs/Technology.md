@@ -1,6 +1,6 @@
 # Technology stack evaluation
 
-Reviewed 30 December 2026. The selected source baseline already implements a single local HTTP service. The revised MVP keeps that design rather than adding a second runtime for the same use cases.
+UniConnect uses one small Node.js web service. We compare the tools below for the GP1 prototype.
 
 | Layer | Selected | Alternative | Rationale / limitations |
 |---|---|---|---|
@@ -8,7 +8,7 @@ Reviewed 30 December 2026. The selected source baseline already implements a sin
 | API | Node.js HTTP, Node.js 26.15.1 tested | Java + Spring Boot; Express | Client and server share JavaScript. No third-party npm packages are needed. Spring Boot provides scalable Java service tooling, but adds a JDK and an extra stack. Native HTTP requires explicit validation, routing, and session controls; Express could reduce boilerplate for a larger system. |
 | Persistence | SQLite via node:sqlite | PostgreSQL | Embedded file storage and SQL constraints allow a local repeatable setup. The built-in SQLite API is documented as release candidate; pin and test the runtime. Synchronous database access and single writer behavior are reasonable for this small demo, not proof of production capacity. Multi-instance production should evaluate PostgreSQL. |
 | Testing | node:test + node:assert; OpenAPI + Postman collection | Jest / Vitest | No external dependencies. Unit and HTTP integration tests exercise validation, permissions, state changes, persistence and local timing. |
-| Delivery | Docker/Compose; GitHub Actions | Manual builds; optional cloud | Reproducible image and separate demo/dev configuration; CI validates before publishing to Docker Hub. Registry deployment remains unverified until secrets and a real workflow run are available. |
+| Delivery | Docker/Compose; GitHub Actions | Manual builds; optional cloud | Reproducible image and separate demo/dev configuration; CI validates before publishing to Docker Hub. Run #8 verified the Docker image and published it to Docker Hub. |
 
 Security boundaries: local loopback binding, HTTP-only same-site session cookies, scoped queries, prepared statements, validation, immutable case history and optimistic version checks. Demo credentials are shared and sessions reside in process memory. Do not expose the demo to the public or enter genuine student data. Real institutional SSO, authorization review, TLS, independent security review and privacy approval are future work.
 
@@ -24,4 +24,4 @@ Licensing: native Node and SQLite avoid extra package dependencies. Review Node'
 6. GitHub Actions Node.js guide: https://docs.github.com/en/actions/use-cases-and-examples/building-and-testing/building-and-testing-nodejs
 7. The provided JUST Application Track Requirements and Preparation Guide, academic year 2026/2027.
 
-These are technology references for the team's report; verify dates/version details and add relevant related-work research before academic submission.
+See the report for the related-work review.

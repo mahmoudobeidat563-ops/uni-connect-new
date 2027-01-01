@@ -8,7 +8,7 @@ The board is linked to the GitHub repository. It uses three columns:
 - In Progress: tasks being worked on or waiting for verification.
 - Done: completed tasks.
 
-The completed MVP tasks are recorded on the board. GitHub Actions and Docker Hub verification are still in progress. Assign the remaining cards to actual team members when the team agrees on responsibilities.
+The board records project tasks. [Run #8](https://github.com/mahmoudobeidat563-ops/uni-connect-new/actions/runs/52861782189) passed and the Docker image was published; attach this evidence to its cards. The team still needs to confirm individual contributions and complete the submission tasks.
 
 ## Working on a task
 
@@ -23,7 +23,9 @@ Use your own GitHub account and record actual work; do not invent contribution o
 
 | Member | Task | Work done | Commit / PR | Review |
 |---|---|---|---|---|
-| | | | | |
+| | Mahmoud | Backend and database | To confirm | | |
+| Hashem | DevOps and testing | To confirm | | |
+| Ahmad | Frontend | To confirm | | |
 
 ## Meetings
 
